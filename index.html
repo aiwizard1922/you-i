@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U & I Salon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d4af37;
+            --secondary-color: #1a1a1a;
+            --text-light: #666;
+            --bg-light: #f8f8f8;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--secondary-color);
+        }
+
+        /* Logo Splash Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color), #f4e4a3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOut 3s ease-in-out 2s forwards;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--white);
+            text-align: center;
+            animation: logoScale 2s ease-in-out;
+        }
+
+        .logo-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--white);
+            letter-spacing: 3px;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        @keyframes logoScale {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; pointer-events: none; }
+        }
+
+        /* Main Website */
+        .main-content {
+            opacity: 0;
+            animation: fadeIn 1s ease-in-out 4s forwards;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 400;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Sections */
+        .section {
+            padding: 6rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section.hidden {
+            display: none;
+        }
+
+        /* Home Section */
+        .hero {
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(rgba(212, 175, 55, 0.1), rgba(255, 255, 255, 0.9));
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-button {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #c19c2b;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 3rem auto 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 4rem 1rem 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Logo Splash Screen -->
+    <div class="splash-screen">
+        <div>
+            <div class="logo">U & I</div>
+            <div class="logo-subtitle">SALON</div>
+        </div>
+    </div>
+
+    <!-- Main Website Content -->
+    <div class="main-content">
+        <header>
+            <nav>
+                <div class="nav-logo">U & I</div>
+                <ul class="nav-links">
+                    <li><a onclick="showSection('home')">Home</a></li>
+                    <li><a onclick="showSection('about')">About Us</a></li>
+                    <li><a onclick="showSection('services')">Services</a></li>
+                    <li><a onclick="showSection('contact')">Contact Us</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="hero">
+                <h1>Welcome to U & I Salon</h1>
+                <p>Where beauty meets elegance. Experience premium salon services in a luxurious and relaxing environment.</p>
+                <a href="#" class="cta-button" onclick="showSection('services')">Explore Our Services</a>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="section hidden">
+            <div class="section-header">
+                <h2>About Us</h2>
+                <p>Discover the story behind U & I Salon and our commitment to exceptional beauty services.</p>
+            </div>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    At U & I Salon, we believe that beauty is a personal journey that should be celebrated and nurtured. 
+                    Founded with a passion for excellence and a commitment to making every client feel special, 
+                    our salon has become a sanctuary where style meets sophistication.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    Our team of skilled professionals brings years of experience and creativity to every service. 
+                    We stay updated with the latest trends and techniques to ensure you receive the best possible care. 
+                    From the moment you walk through our doors, you'll experience our dedication to quality and attention to detail.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    Whether you're preparing for a special occasion or simply want to treat yourself, 
+                    U & I Salon is here to help you look and feel your absolute best.
+                </p>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section hidden">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Discover our comprehensive range of beauty and wellness services designed to enhance your natural beauty.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Hair Services</h3>
+                    <p>Cut, color, styling, and treatments for all hair types. From classic cuts to modern trends, our expert stylists will help you achieve your perfect look.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Facial Treatments</h3>
+                    <p>Rejuvenating facials, deep cleansing, and anti-aging treatments. Pamper your skin with our customized facial services for a radiant glow.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Nail Care</h3>
+                    <p>Manicures, pedicures, and nail art. Keep your nails looking beautiful with our professional nail care services and latest nail trends.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Makeup Services</h3>
+                    <p>Professional makeup for special occasions, weddings, and events. Our makeup artists will create the perfect look for your special moments.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Eyebrow & Lashes</h3>
+                    <p>Eyebrow shaping, tinting, and eyelash extensions. Frame your face beautifully with our precision eyebrow and lash services.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Spa Treatments</h3>
+                    <p>Relaxing massages and body treatments. Unwind and rejuvenate with our luxurious spa services designed for your well-being.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section id="contact" class="section hidden">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>Get in touch with us to book an appointment or ask any questions. We'd love to hear from you!</p>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Interested In</label>
+                        <input type="text" id="service" name="service" placeholder="e.g., Hair Styling, Facial Treatment">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell us about your requirements or ask any questions..."></textarea>
+                    </div>
+                    <button type="submit" class="cta-button" style="width: 100%;">Send Message</button>
+                </form>
+                
+                <div style="margin-top: 3rem; text-align: center;">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Visit Our Salon</h3>
+                    <p><strong>Address:</strong> [Your Salon Address]</p>
+                    <p><strong>Phone:</strong> [Your Phone Number]</p>
+                    <p><strong>Email:</strong> [Your Email Address]</p>
+                    <p><strong>Hours:</strong> Mon-Sat: 9:00 AM - 7:00 PM, Sun: 10:00 AM - 5:00 PM</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 U & I Salon. All rights reserved. | Designed with ❤️ for beautiful you.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation function
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Initialize - show home section by default
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                showSection('home');
+            }, 4000);
+        });
+    </script>
+
